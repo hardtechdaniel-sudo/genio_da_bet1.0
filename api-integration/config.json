@@ -1,0 +1,25 @@
+{
+  "n8n": {
+    "webhook_url": "http://localhost:5678/webhook/genius-ml-analysis",
+    "health_check_url": "http://localhost:5678/webhook/health-check"
+  },
+  "apis": {
+    "football_api_key": "COLOQUE_SUA_CHAVE_AQUI"
+  },
+  "genius_ml": {
+    "api_url": "http://localhost:5000",
+    "confidence_threshold": 70,
+    "model_accuracy_min": 55
+  },
+  "leagues": {
+    "premier_league": 39,
+    "la_liga": 140,
+    "bundesliga": 78,
+    "serie_a": 135,
+    "brasileirao": 71
+  },
+  "settings": {
+    "update_interval_hours": 2,
+    "max_games_per_analysis": 8
+  }
+}

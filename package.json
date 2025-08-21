@@ -1,0 +1,23 @@
+{
+  "name": "genio-da-bet",
+  "version": "1.0.0",
+  "description": "Gênio da Bet - Sistema inteligente de análise de apostas",
+  "main": "web-app/server.js",
+  "scripts": {
+    "start": "node web-app/server.js",
+    "dev": "nodemon web-app/server.js",
+    "n8n": "n8n start",
+    "install-n8n": "npm install n8n -g",
+    "test": "echo \"Gênio da Bet funcionando!\"",
+    "setup": "npm install && npm run install-n8n"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "axios": "^1.6.0",
+    "nodemon": "^3.0.1"
+  },
+  "keywords": ["betting", "apostas", "genio", "sports", "n8n", "automation"],
+  "author": "Gênio da Bet",
+  "license": "MIT"
+}

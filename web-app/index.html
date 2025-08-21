@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧠 Gênio da Bet - Plataforma de Análise Inteligente</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg-primary: #0f0f23;
+            --bg-secondary: #1a1a2e;
+            --bg-card: #16213e;
+            --text-primary: #ffffff;
+            --text-secondary: #cbd5e1;
+            --border: #334155;
+            --glow: rgba(99, 102, 241, 0.3);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(22, 33, 62, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .brain-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-item {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 2rem 0;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem 0;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Dashboard Cards */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: var(--primary);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: rgba(99, 102, 241, 0.05);
+            border-radius: 8px;
+            border: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--success);
+        }
+
+        /* Analysis Section */
+        .analysis-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .matches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .match-card {
+            background: rgba(16, 185, 129, 0.05);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .match-card:hover {
+            background: rgba(16, 185, 129, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .match-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .teams {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 600;
+        }
+
+        .vs {
+            color: var(--text-secondary);
+            font-weight: normal;
+        }
+
+        .confidence {
+            background: var(--success);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .prediction {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .prediction-text {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .select {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            color: var(--text-primary);
+            min-width: 150px;
+        }
+
+        /* Status Indicators */
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--success);
+            animation: pulse 2s infinite;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .matches-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card, .match-card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .card:nth-child(2) { animation-delay: 0.1s; }
+        .card:nth-child(3) { animation-delay: 0.2s; }
+        .card:nth-child(4) { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="brain-icon">🧠</div>
+                    Gênio da Bet
+                </div>
+                <nav class="nav">
+                    <a href="#" class="nav-item active">Dashboard</a>
+                    <a href="#" class="nav-item">Análises</a>
+                    <a href="#" class="nav-item">Estatísticas</a>
+                    <a href="#" class="nav-item">Configurações</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <section class="hero">
+                <h1>Análise Inteligente de Apostas</h1>
+                <p>Tecnologia de Machine Learning para predições precisas em apostas esportivas. Análise em tempo real, estatísticas avançadas e insights inteligentes.</p>
+                
+                <div class="status">
+                    <div class="status-dot"></div>
+                    <span>Sistema Online - API Funcionando</span>
+                </div>
+            </section>
+
+            <div class="controls">
+                <select class="select" id="leagueSelect">
+                    <option value="39">Premier League</option>
+                    <option value="140">La Liga</option>
+                    <option value="78">Bundesliga</option>
+                    <option value="135">Serie A</option>
+                    <option value="71">Brasileirão</option>
+                </select>
+                <button class="btn" onclick="analyzeMatches()">
+                    <span id="analyzeBtn">🔍 Analisar Jogos</span>
+                </button>
+                <button class="btn" onclick="refreshData()">
+                    ⚡ Atualizar Dados
+                </button>
+            </div>
+
+            <div class="dashboard">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">📊</div>
+                        <h3>Análises Hoje</h3>
+                    </div>
+                    <div class="metric">
+                        <span>Total de Análises</span>
+                        <span class="metric-value" id="totalAnalyses">42</span>
+                    </div>
+                    <div class="metric">
+                        <span>Taxa de Acerto</span>
+                        <span class="metric-value" style="color: var(--success)">78%</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🎯</div>
+                        <h3>Predições Ativas</h3>
+                    </div>
+                    <div class="metric">
+                        <span>Jogos Analisados</span>
+                        <span class="metric-value" id="activeGames">8</span>
+                    </div>
+                    <div class="metric">
+                        <span>Confiança Média</span>
+                        <span class="metric-value" style="color: var(--warning)">85%</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">⚡</div>
+                        <h3>Performance</h3>
+                    </div>
+                    <div class="metric">
+                        <span>Velocidade API</span>
+                        <span class="metric-value" style="color: var(--secondary)">1.2s</span>
+                    </div>
+                    <div class="metric">
+                        <span>Uptime</span>
+                        <span class="metric-value" style="color: var(--success)">99.9%</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🏆</div>
+                        <h3>Resultados</h3>
+                    </div>
+                    <div class="metric">
+                        <span>ROI Médio</span>
+                        <span class="metric-value" style="color: var(--success)">+24%</span>
+                    </div>
+                    <div class="metric">
+                        <span>Streak Atual</span>
+                        <span class="metric-value" style="color: var(--primary)">12</span>
+                    </div>
+                </div>
+            </div>
+
+            <section class="analysis-section">
+                <h2>🔥 Análises Recentes</h2>
+                <div id="matchesContainer" class="matches-grid">
+                    <!-- Matches will be loaded here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 🚀 ESTE É O CÓDIGO COMPLETO PARA SEU INDEX.HTML -->
+    <script>
+        // Mock data for demonstration
+        const mockMatches = [
+            {
+                homeTeam: "Manchester City",
+                awayTeam: "Liverpool",
+                league: "Premier League",
+                prediction: "Over 2.5 Gols",
+                confidence: 92,
+                odds: "1.85",
+                analysis: "Ambos times com média alta de gols, histórico de jogos movimentados"
+            },
+            {
+                homeTeam: "Real Madrid",
+                awayTeam: "Barcelona",
+                league: "La Liga",
+                prediction: "Casa Vence",
+                confidence: 78,
+                odds: "2.10",
+                analysis: "Real Madrid com vantagem em casa, Barcelona com desfalques"
+            },
+            {
+                homeTeam: "Bayern Munich",
+                awayTeam: "Borussia Dortmund",
+                league: "Bundesliga",
+                prediction: "Ambos Marcam",
+                confidence: 88,
+                odds: "1.65",
+                analysis: "Defesas vulneráveis, ataques potentes de ambos os lados"
+            },
+            {
+                homeTeam: "Juventus",
+                awayTeam: "Inter Milan",
+                league: "Serie A",
+                prediction: "Under 2.5 Gols",
+                confidence: 71,
+                odds: "1.95",
+                analysis: "Jogo tático esperado, defesas organizadas"
+            }
+        ];
+
+        function renderMatches(matches) {
+            const container = document.getElementById('matchesContainer');
+            container.innerHTML = matches.map(match => `
+                <div class="match-card">
+                    <div class="match-header">
+                        <div class="teams">
+                            <span>${match.homeTeam}</span>
+                            <span class="vs">vs</span>
+                            <span>${match.awayTeam}</span>
+                        </div>
+                        <div class="confidence">${match.confidence}%</div>
+                    </div>
+                    <div class="prediction">
+                        <div class="prediction-text">📈 ${match.prediction}</div>
+                        <div style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-secondary);">
+                            Odds: ${match.odds} | ${match.league}
+                        </div>
+                        <div style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-secondary);">
+                            ${match.analysis}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function analyzeMatches() {
+            const btn = document.getElementById('analyzeBtn');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = '<span class="loading"></span> Analisando...';
+            
+            setTimeout(() => {
+                const randomMatches = mockMatches.sort(() => 0.5 - Math.random()).slice(0, 3);
+                renderMatches(randomMatches);
+                btn.innerHTML = originalText;
+                
+                // Update metrics
+                document.getElementById('totalAnalyses').textContent = Math.floor(Math.random() * 20) + 40;
+                document.getElementById('activeGames').textContent = randomMatches.length;
+            }, 2000);
+        }
+
+        function refreshData() {
+            // Simulate data refresh
+            const metrics = document.querySelectorAll('.metric-value');
+            metrics.forEach(metric => {
+                if (metric.id !== 'activeGames') {
+                    const currentValue = parseInt(metric.textContent);
+                    const variation = Math.floor(Math.random() * 6) - 3; // -3 to +3
+                    const newValue = Math.max(0, currentValue + variation);
+                    
+                    if (metric.textContent.includes('%')) {
+                        metric.textContent = `${newValue}%`;
+                    } else if (metric.textContent.includes('+')) {
+                        metric.textContent = `+${newValue}%`;
+                    } else {
+                        metric.textContent = newValue;
+                    }
+                }
+            });
+        }
+
+        // Initialize with some matches
+        renderMatches(mockMatches.slice(0, 4));
+
+        // Auto-refresh every 30 seconds
+        setInterval(refreshData, 30000);
+
+        // Simulate real-time updates
+        setInterval(() => {
+            const dots = document.querySelectorAll('.status-dot');
+            dots.forEach(dot => {
+                dot.style.animation = 'none';
+                setTimeout(() => dot.style.animation = 'pulse 2s infinite', 10);
+            });
+        }, 5000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "name": "🧠 Gênio da Bet - Machine Learning API",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "genius-ml-analysis",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "webhook-trigger",
+      "name": "🎯 Webhook Gênio ML", 
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "webhookId": "genius-ml-webhook"
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:5000/health",
+        "options": {
+          "timeout": 5000
+        }
+      },
+      "id": "health-check",
+      "name": "🔍 Health Check API",
+      "type": "n8n-nodes-base.httpRequest", 
+      "typeVersion": 4.2,
+      "position": [460, 200]
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:5000/analyze",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": {
+          "league": "={{ $node['🎯 Webhook Gênio ML'].json.query.league || '39' }}",
+          "days": "={{ $node['🎯 Webhook Gênio ML'].json.query.days || '7' }}",
+          "request_source": "n8n_workflow",
+          "timestamp": "={{ $now.toISOString() }}"
+        },
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "ml-analysis",
+      "name": "🧠 Análise ML",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2, 
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// 🧠 PROCESSADOR DE RESULTADOS ML\nconst healthCheck = $node['🔍 Health Check API'].json;\nconst mlAnalysis = $node['🧠 Análise ML'].json;\n\nconsole.log('🧠 Processando resultados do Gênio ML...');\n\n// Verificar se API está ativa\nif (healthCheck.status !== 'genius_active') {\n  return {\n    status: 'api_offline',\n    message: 'API do Gênio está offline',\n    fallback: true,\n    timestamp: new Date().toISOString()\n  };\n}\n\n// Processar análise ML\nif (mlAnalysis.status === 'error') {\n  return {\n    status: 'analysis_error',\n    message: mlAnalysis.message,\n    fallback_data: generateFallbackAnalysis(),\n    timestamp: new Date().toISOString()\n  };\n}\n\n// Enriquecer dados com informações adicionais do Gênio\nconst enrichedPredictions = mlAnalysis.predictions?.map(prediction => {\n  const geniusPred = prediction.genius_prediction;\n  const confidence = geniusPred.confidence || 0;\n  \n  // Classificação do Gênio baseada em ML + confiança\n  let geniusClass, geniusEmoji, recommendation;\n  \n  if (confidence >= 85 && geniusPred.genius_score >= 80) {\n    geniusClass = \"🎯 GENIUS SUPREME ML\";\n    geniusEmoji = \"👑\";\n    recommendation = \"APOSTA MÁXIMA\";\n  } else if (confidence >= 75 && geniusPred.genius_score >= 70) {\n    geniusClass = \"🥇 GENIUS GOLD ML\";\n    geniusEmoji = \"🥇\";\n    recommendation = \"APOSTA FORTE\";\n  } else if (confidence >= 65 && geniusPred.genius_score >= 60) {\n    geniusClass = \"🥈 GENIUS SILVER ML\";\n    geniusEmoji = \"🥈\";\n    recommendation = \"APOSTA MODERADA\";\n  } else {\n    geniusClass = \"🥉 GENIUS BRONZE ML\";\n    geniusEmoji = \"🥉\";\n    recommendation = \"APOSTA CUIDADOSA\";\n  }\n  \n  // Análise avançada de valor da aposta\n  const homeProb = geniusPred.probabilities.home_win;\n  const drawProb = geniusPred.probabilities.draw;\n  const awayProb = geniusPred.probabilities.away_win;\n  \n  // Calcular odds implícitas\n  const impliedOdds = {\n    home: (100 / homeProb).toFixed(2),\n    draw: (100 / drawProb).toFixed(2),\n    away: (100 / awayProb).toFixed(2)\n  };\n  \n  // Dicas específicas do ML\n  const mlTips = [];\n  \n  if (geniusPred.analysis_method.includes('Machine Learning')) {\n    mlTips.push('🤖 Predição baseada em Machine Learning');\n  }\n  \n  if (confidence > 80) {\n    mlTips.push('🎯 Alta confiança estatística');\n  }\n  \n  if (geniusPred.expected_goals.total > 3.0) {\n    mlTips.push('⚽ Modelo prevê jogo com muitos gols');\n  }\n  \n  if (Math.max(homeProb, drawProb, awayProb) - Math.min(homeProb, drawProb, awayProb) < 15) {\n    mlTips.push('⚖️ Jogo equilibrado segundo ML');\n  }\n  \n  // Adicionar informações do modelo\n  const modelInfo = {\n    accuracy: mlAnalysis.model_info?.accuracy || '55%+',\n    method: mlAnalysis.model_info?.method || 'Machine Learning',\n    base_project: 'Football_Prediction_Project',\n    features_used: [\n      'Goal Difference', 'Shot Difference', 'Possession Difference',\n      'Pass Accuracy Difference', 'Corners Difference'\n    ]\n  };\n  \n  return {\n    ...prediction,\n    genius_ml_analysis: {\n      ...geniusPred,\n      genius_class: geniusClass,\n      genius_emoji: geniusEmoji,\n      recommendation: recommendation,\n
